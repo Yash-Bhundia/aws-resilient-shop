@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Basket | Always Open{% endblock %}
+{% block content %}
+<h1>Your basket</h1>
+{% if lines %}
+<table>
+  <thead><tr><th>Item</th><th>Quantity</th><th>Cost</th><th></th></tr></thead>
+  <tbody>
+    {% for line in lines %}
+    <tr>
+      <td>{{ line.product.name }}</td>
+      <td>{{ line.quantity }}</td>
+      <td>{{ line.cost | pounds }}</td>
+      <td>
+        <form method="post" action="{{ url_for('remove_from_basket', product_id=line.product.id) }}">
+          <button class="quiet" aria-label="Remove {{ line.product.name }}">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<form class="checkout" method="post" action="{{ url_for('checkout') }}">
+  <p>Total <strong>{{ total | pounds }}</strong></p>
+  <button>Place demo order</button>
+</form>
+{% else %}
+<p>Your basket is empty. <a href="{{ url_for('home') }}">Go to the shop</a></p>
+{% endif %}
+{% endblock %}

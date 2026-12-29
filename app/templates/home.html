@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Good things for your desk</h1>
+<ul class="products">
+  {% for product in products %}
+  <li>
+    <div class="picture" aria-hidden="true">{{ product.picture }}</div>
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <form class="buy" method="post" action="{{ url_for('add_to_basket', product_id=product.id) }}">
+      <span class="price">{{ product.price | pounds }}</span>
+      <button aria-label="Add {{ product.name }} to basket">Add to basket</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
