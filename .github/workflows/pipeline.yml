@@ -16,6 +16,16 @@ jobs:
       - name: Get the code
         uses: actions/checkout@v4
 
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Test the shop
+        run: |
+          pip install -r requirements-dev.txt
+          pytest
+
       - name: Install Terraform
         uses: hashicorp/setup-terraform@v3
 

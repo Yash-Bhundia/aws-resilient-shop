@@ -3,3 +3,7 @@
 *.tfstate.*
 *.tfvars
 *.tfplan
+.venv/
+__pycache__/
+.pytest_cache/
+*.db

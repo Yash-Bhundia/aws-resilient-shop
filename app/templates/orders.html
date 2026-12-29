@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Orders | Always Open{% endblock %}
+{% block content %}
+<h1>Orders</h1>
+{% if orders %}
+<p>{{ count }} saved in the database. Showing the latest {{ orders | length }}.</p>
+<table>
+  <thead><tr><th>Order</th><th>Time (UTC)</th><th>Total</th><th>Taken by</th></tr></thead>
+  <tbody>
+    {% for order in orders %}
+    <tr>
+      <td>{{ order.id }}</td>
+      <td>{{ order.created_at.strftime("%d %b, %H:%M:%S") }}</td>
+      <td>{{ order.total | pounds }}</td>
+      <td>{{ order.served_by }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No orders yet. <a href="{{ url_for('home') }}">Go to the shop</a></p>
+{% endif %}
+{% endblock %}
